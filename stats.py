@@ -13,3 +13,14 @@ def char_count(text) -> dict:
             chars[ch] = 1
     return chars
         
+def sort_on_char_count(items):
+    return items["num"]
+
+def sort_chars(char_dict):
+    char_list = []
+    
+    for ch, num in char_dict.items():
+        char_list.append({"char": ch, "num": num})
+        
+    char_list.sort(reverse=True, key=sort_on_char_count)
+    return char_list
